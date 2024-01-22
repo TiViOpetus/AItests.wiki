@@ -56,6 +56,8 @@ document.getElementById("demo").innerHTML =
 </body>
 </html>
 ```
+Kirjasto mahdollistaa erilaisten algoritmien valinnan neuroverkon muodostamiseksi. Lisätietoja https://github.com/BrainJS/brain.js#brainjs
+
 ### Synaptic.js Node.js-koodissa
 
 Kirjasto ennustaa lähtötietojoen perusteella normalisoidun lopputuloksen. Käyttämällä sopivaa pyöristystä saadaan vastaukseksi joko 0 tai 1. 
@@ -112,6 +114,13 @@ let prediction =  ptron.activate([1,0])
 console.log('Actual value is 1, predicted value', prediction)
 
 ```
+Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Lisätietoja https://github.com/cazala/synaptic/wiki/Architect
+
+### TensorFlow
+Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematikkasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
+
+Omassa projektissamme yksinkertaiset neuroverkkokirjastot Synaptic.js ja Brain.js ovat todennäköisesti helpoin ratkaisu.
+
 
 ## Normalisointi
 Useimmat neuroverkkosovellukset käyttävät ns. normalisoituja syöttö- ja tulostietoja. Normalisoinnissa arvot skaalataan välille 0 - 1. Esim. jos haluaisimme käyttää syöttötietona lämpötilaa, normalisointi voitaisiin tehdä esim. seuraavasti, kun pienin lämpötila on -40°C ja suurin +40°C:  (lämpötila + 40)/80. Tällöin -40°C -> 0 ja +40°C -> 1.
