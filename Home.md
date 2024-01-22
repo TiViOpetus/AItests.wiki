@@ -19,6 +19,8 @@ Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opetta
 
 ### Brain.js html-sivulla
 
+Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (output) on määritelty sanallisesti (one tai zero) ja sanalliselle arvolle on määritelty todennäköisyys. 1 tarkoittaa 100% todennäköisyysttä ja 0 0%:a. Mallin opetusaineisto on annettu vektorina (listana), jonka alkoina ovat lähtöarvoisa (input) tuloksesta (output) muodostettu avain-arvo-pari. Malli ennustaa lopputuloksen todennäköisyyden.
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -54,6 +56,63 @@ document.getElementById("demo").innerHTML =
 </body>
 </html>
 ```
+### Synaptic.js Node.js-koodissa
+
+Kirjasto ennustaa lähtötietojoen perusteella normalisoidun lopputuloksen. Käyttämällä sopivaa pyöristystä saadaan vastaukseksi joko 0 tai 1. 
+
+```javascript
+/ SYNAPTIC TEST
+// ==============
 
 
+// LIBRARIES AND MODULES
+// ---------------------
+const synaptic = require('synaptic')
+
+// Create objects to buil a neural network
+const Trainer = synaptic.Trainer;
+const Architect = synaptic.Architect;
+
+// Define training data, in this example exclusive or function with 2 inputs
+// 0,0 -> 0, 0,1 -> 1, 1,0 -> 1, 1,1 -> 0
+const trainData = [
+    {
+        input: [0,0],
+        output: [0]
+    },
+    {
+        input: [0,1],
+        output: [1]
+    },
+    
+    {
+        input: [1,0],
+        output: [1]
+    },
+    {
+        input: [1,1],
+        output: [0]
+    }
+
+]
+
+// Create a perceptron using Architect class
+// with 2 neurons for input, 3 for hidden layers
+// and 1 for output. You can test network by varying amt of hidden layers
+const ptron = new Architect.Perceptron(2,3,1);
+
+// Create a trainer using perceptron
+const trainer = new Trainer(ptron);
+
+// Train the model
+trainer.train(trainData)
+
+// Predict result using the model, result should be 1 
+let prediction =  ptron.activate([1,0])
+console.log('Actual value is 1, predicted value', prediction)
+
+```
+
+## Normalisointi
+Useimmat neuroverkkosovellukset käyttävät ns. normalisoituja syöttö- ja tulostietoja. Normalisoinnissa arvot skaalataan välille 0 - 1. Esim. jos haluaisimme käyttää syöttötietona lämpötilaa, normalisointi voitaisiin tehdä esim. seuraavasti, kun pienin lämpötila on -40°C ja suurin +40°C:  (lämpötila + 40)/80. Tällöin -40°C -> 0 ja +40°C -> 1.
 
