@@ -17,6 +17,10 @@ Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opetta
 0 | 1 | 1
 1 | 1 | 0
 
+Seuraavassa kuvassa funktiota on testattu **Orange**-sovelluksen työkaluilla.
+
+![image](https://github.com/TiViOpetus/AItests/assets/24242044/3f0fe3dd-c0ae-469f-bc65-2f9cd4aef26f)
+
 ### Brain.js html-sivulla
 
 Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (output) on määritelty sanallisesti (one tai zero) ja sanalliselle arvolle on määritelty todennäköisyys. 1 tarkoittaa 100% todennäköisyysttä ja 0 0%:a. Mallin opetusaineisto on annettu vektorina (listana), jonka alkoina ovat lähtöarvoisa (input) tuloksesta (output) muodostettu avain-arvo-pari. Malli ennustaa lopputuloksen todennäköisyyden.
