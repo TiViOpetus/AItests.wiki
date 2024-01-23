@@ -7,6 +7,19 @@ Näillä sivuilla tarkastellaan JavaScript-pohjaisten neuroverkkokirjastojen toi
 
 Kaksi ensimmäistä kirjastoa ovat melko vanhoja ja niitä ei ole enää kehitetty aktiivisesti. **Brain.js** ei toimi repositorion ohjeiden mukaisella tavalla **Node.js**-sovelluksessa. Osa sen käyttämistä komponenteista on vanhentunut ja kirjaston asentaminen generoi runsaasti virheilmoituksia. **Html**-sivulle upotettu JavaScript-koodi sen sijaan toimii ilmoitetulla tavalla. **Synaptic.js**:n repositorion ohjeet ovat nekin osin virheellisiä, mutta kirjaston koodi toimii kuitenkin, kun neuroverkko luodaan kirjaston **Architect**-luokan avulla.
 
+# Terminologiasta
+Tekoäly (Artificial Intelligence, AI) tarkoittaa kaikkea tietokoneella tapahtuvaa ihmisen logiikkaa ja ajattelua matkivaa ohjelmistoa. Koneoppiminen (Machine Learning) on sen osa-alue, jossa tietokone ohjelma mallintaa jotain ilmiötä. Neuroverkot ovat olennainen osa koneoppimiseen kehitetyistä malleista ja ohjelmointitekniikoista. Ne eivät kuitenkaan ole modernin koneoppimisen ainoa tekniikka. Usein parempiin ja nopeampiin malleihin päästään käyttämällä muita tekniikoita. Muiden mallien käytössä ongelmaksi saattaa muodostua se, ettei tutkittavaa ilmiötä ymmärretä riittävästi oikean tekniikan tai työvälineen valitsemiseksi. Näissä tilanteissa, ja erityisesti internetistä kerättyjen valtavien tietomassojen (big data) käsittelyssä se on käytetyin menetelmä.
+
+## Perinteinen mallinnus
+Aikaisemmin pyrittiin rakentamaan malli tai algoritmi kuvaamaan sitä, miten tunnetuista lähtötiedoista saadaan mahdollisimman hyvin todellisuutta kuvaavat lopputulokset. Esimerkiksi maan vetovoiman aiheuttama voima kappaleeseen saadaan laskettua sen massasta kaavalla `F = ma`, jossa m on kappaleen massa (kg), ja a maan vetovoiman aiheuttama kiihtyvyys, josta käytetään myös nimitystä normaaliputoamiskiihtyvyys (g = 9,8 m/s²). Mallin avulla, kun massa tiedetään, pystytään laskemaan kappaleen aiheuttama voima. Esim. 10 kg paino aiheuttaa 98 N voiman. 1 N (Newton) = 9,8 kgm/s². Tuloksen saamiseksi pitää siis olla sekä lähtötiedot että laskentaan sopiva algoritmi `F = ma`.
+
+Tietokoneiden aikakauden alkuvaiheilla käytettiin paljon ns. käyrän sovitusta, jossa rakennettiin monimutkaisia polynomifunktioita mallintamaan todellisuutta. Se sopii tilanteisiin, jossa muuttujia on suhteellisen vähän. Nykyisessä big datassa, jossa on esim. ostoskäyttäytymistä kuvaavia muuttujia voi olla tuhansia, jolloin tarkkaa matemaattista mallia ei ole enää järkevää hakea, eikä aina ole tarvetta edes ymmärtää ilmiöitä kokonaisuudessaan, erilaiset neuroverkot ja algoritmit ovat toimiva ratkaisu.
+
+## Tekoälymallinnus
+Suurten tietomassojen käsittelyssä yhdistellään lähtötietoja haluttuihin lopputietoihin ja tavoitteena on saadaan niistä aikaiseksi malli, johon voidaan syöttää uusia lähtötietoja ja saada luotettava(hko) ennuste meitä kiinnostavista lopputiedoista. Perinteisessä mallinnuksessa saatiin yleensä tarkka matemaattinen vastaus, tekoälymallinnuksessa yleensä todennäköisyys lopputulokselle. 
+
+
+
 ## Esimerkkikoodit
 Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opettamiseen. Funktiota  käytetään useimmissa tekoälyesimerkeissä. Tämän loogisen funktion totuusarvotaulukko on seuraava:
 
@@ -219,5 +232,5 @@ let prediction =  ptron.activate([1,0,1])
 console.log('predicted value', prediction)
 
 ```
-Yllä olevan koodin avulla ennusteeksi saatiin `predicted value [ 0.7389717451478024 ]`
-Muuntelemalla neuronien määrää voidaan tarkastella niiden vaikutusta ennusteeseen. Esimerkin aineistolla ennuste vaihteli välillä 0.7356026327710892 - 0.7405353897015248 kun kätkettyjä tasoja oli yksi ja sen neuronimäärä vaihteli välillä 2 - 5. Myös piilotettuja tasoja voi olla enemmän kuin 1. Esim. `const ptron = new Architect.Perceptron(3,4,4,4,1);` määrittelee 3 kätkettyä tasoa, joissa kussakin on 4 neuronia.
+Yllä olevan koodin avulla ennusteeksi saatiin `predicted value [ 0.7389717451478024 ]`, joka on varsin lähellä todellista arvoa `0.71`.
+Muuntelemalla neuronien määrää voidaan tarkastella niiden vaikutusta ennusteeseen. Esimerkin aineistolla ennuste vaihteli välillä 0.7356026327710892 - 0.7405353897015248 kun kätkettyjä tasoja oli yksi ja sen neuronimäärä vaihteli välillä 2 - 5. Myös kätkettyjä tasoja voi olla enemmän kuin 1. Esim. `const ptron = new Architect.Perceptron(3,4,4,4,1);` määrittelee 3 kätkettyä tasoa, joissa kussakin on 4 neuronia. Malli antaa ennusteeksi `predicted value [ 0.6866347305790426 ]`. Kannattaa pitää mielessä se, että neuronien määrän kasvattaminen hidastaa huomattavasti ennusteen nopeutta. 
