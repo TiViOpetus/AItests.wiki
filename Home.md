@@ -32,7 +32,7 @@ Tekoälyä käyttävän ohjelmoijan kannalta olennaista on syöttötason neuroni
 3. Lämpötila
 4. Tuulen nopeus
 
-Tarvitsemme syöttötasolle 4 neuronia. Tulostasolla on vähintään yksi neuroni, joka ilmoittaa joko hinnan tai luokittelee tilanteen kalliiksi. Lopputulokseen pääsemiseksi käytetään vähintään yhtä kätkettyä tasoa. Kätkettyjen tasojen neuronimäärä voi vaihdella.
+Tarvitsemme syöttötasolle 4 neuronia. Tulostasolla on vähintään yksi neuroni, joka ilmoittaa joko hinnan tai luokittelee sähkön kalliiksi. Lopputulokseen pääsemiseksi käytetään vähintään yhtä kätkettyä tasoa. Kätkettyjen tasojen neuronimäärä voi vaihdella.
 
 Monet valmiit kirjastot edellyttävät syöttö- ja tulostietojen normalisointia välille 0 - 1. Esim. sähkön hinnasta haetaan aineiston tai otoksen suurin ja pienin arvo ja ne skaalataan siten, että väliksi tulee 0 - 1. Esim. jos syksyn kallein sähkön hinta oli 2,00€ ja halvin - 0,50€, luodaan ns. normalisoidut arvot seuraavasti `normalisoituHinta = (hinta + 0.50)/2.50`
 
@@ -197,7 +197,7 @@ network.train([
   {input:[1,1], output:[1]},
 ]);
 
-// Test with 2 inputs. [1,0]
+// Test with [1,0]
 let result = network.run([1,0]);
 
 // Display the probability 
@@ -252,4 +252,4 @@ console.log('predicted value', prediction)
 
 ```
 Yllä olevan koodin avulla ennusteeksi saatiin `predicted value [ 0.7389717451478024 ]`, joka on varsin lähellä todellista arvoa `0.71`.
-Muuntelemalla neuronien määrää voidaan tarkastella niiden vaikutusta ennusteeseen. Esimerkin aineistolla ennuste vaihteli välillä 0.7356026327710892 - 0.7405353897015248 kun kätkettyjä tasoja oli yksi ja sen neuronimäärä vaihteli välillä 2 - 5. Myös kätkettyjä tasoja voi olla enemmän kuin 1. Esim. `const ptron = new Architect.Perceptron(3,4,4,4,1);` määrittelee 3 kätkettyä tasoa, joissa kussakin on 4 neuronia. Malli antaa ennusteeksi `predicted value [ 0.6866347305790426 ]`. Kannattaa pitää mielessä se, että neuronien määrän kasvattaminen hidastaa huomattavasti ennusteen nopeutta. 
+Muuntelemalla neuronien määrää voidaan tarkastella niiden vaikutusta ennusteeseen. Esimerkin aineistolla ennuste vaihteli välillä 0.7356026327710892 - 0.7405353897015248, kun kätkettyjä tasoja oli yksi ja sen neuronimäärä vaihteli välillä 2 - 5. Myös kätkettyjä tasoja voi olla enemmän kuin 1. Esim. `const ptron = new Architect.Perceptron(3,4,4,4,1);` määrittelee 3 kätkettyä tasoa, joissa kussakin on 4 neuronia. Malli antaa ennusteeksi `predicted value [ 0.6866347305790426 ]`. Kannattaa pitää mielessä se, että neuronien määrän kasvattaminen hidastaa huomattavasti ennusteen nopeutta. 
