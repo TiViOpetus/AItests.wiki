@@ -1,11 +1,12 @@
 # Neuroverkkojen testausta
 
-Näillä sivuilla tarkastellaan JavaScript-pohjaisten neuroverkkokirjastojen toimintaa. Tutkittavana on kolme eri kirjastoa:
+Näillä sivuilla tarkastellaan JavaScript-pohjaisten neuroverkkokirjastojen toimintaa. Tutkittavana on lähinnä kaksi eri kirjastoa:
 * Brain.js
 * Synaptic.js
-* TensorFlow
 
-Kaksi ensimmäistä kirjastoa ovat melko vanhoja ja niitä ei ole enää kehitetty aktiivisesti. **Brain.js** ei toimi repositorion ohjeiden mukaisella tavalla **Node.js**-sovelluksessa. Osa sen käyttämistä komponenteista on vanhentunut ja kirjaston asentaminen generoi runsaasti virheilmoituksia. **Html**-sivulle upotettu JavaScript-koodi sen sijaan toimii ilmoitetulla tavalla. **Synaptic.js**:n repositorion ohjeet ovat nekin osin virheellisiä, mutta kirjaston koodi toimii kuitenkin, kun neuroverkko luodaan kirjaston **Architect**-luokan avulla.
+Kolmantena vaihtoehtona voisi käyttää laajaa TensorFlow-kirjastoa, mutta se vaatisi perusteellisempaa syventymistä tekoälysovellusten taustalla olevaan matematiikkaan.
+
+Kaksi ensimmäistä kirjastoa ovat melko vanhoja ja niitä ei ole enää kehitetty aktiivisesti. Ne ovat kuitenkin rakenteeltaan ja käytöltään suhteellisen suoraviivaisia. **Brain.js** ei toimi repositorion ohjeiden mukaisella tavalla **Node.js**-sovelluksessa. Osa sen käyttämistä komponenteista on vanhentunut ja kirjaston asentaminen generoi runsaasti virheilmoituksia. **Html**-sivulle upotettu JavaScript-koodi sen sijaan toimii ilmoitetulla tavalla. **Synaptic.js**:n repositorion ohjeet ovat nekin osin virheellisiä, mutta kirjaston koodi toimii, kun neuroverkko luodaan kirjaston **Architect**-luokan avulla. Perusesimerkeissä kirjaston käytöstä on joitakin virheitä, jotka vaikeuttavat sen käyttöönottoa. 
 
 # Terminologiasta
 Tekoäly (Artificial Intelligence, AI) tarkoittaa kaikkea tietokoneella tapahtuvaa ihmisen logiikkaa ja ajattelua matkivaa laskentaa. Koneoppiminen (Machine Learning) on sen osa-alue, jossa tietokoneohjelma mallintaa jotain ilmiötä. Neuroverkot ovat olennainen osa koneoppimiseen kehitetyistä malleista ja ohjelmointitekniikoista. Ne eivät kuitenkaan ole modernin koneoppimisen ainoa tekniikka. Usein parempiin ja nopeampiin malleihin päästään käyttämällä muita tekniikoita. Muiden mallien käytössä ongelmaksi saattaa muodostua se, ettei tutkittavaa ilmiötä ymmärretä riittävästi oikean tekniikan tai työvälineen valitsemiseksi. Näissä tilanteissa ja erityisesti internetistä kerättyjen valtavien tietomassojen (big data) käsittelyssä neuroverkot ovat käytetyin menetelmä.
