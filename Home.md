@@ -138,8 +138,8 @@ Omassa projektissamme yksinkertaiset neuroverkkokirjastot Synaptic.js ja Brain.j
 ## Normalisointi
 Useimmat neuroverkkosovellukset käyttävät ns. normalisoituja syöttö- ja tulostietoja. Normalisoinnissa arvot skaalataan välille 0 - 1. Esim. jos haluaisimme käyttää syöttötietona lämpötilaa, normalisointi voitaisiin tehdä esim. seuraavasti, kun pienin lämpötila on -40°C ja suurin +40°C:  (lämpötila + 40)/80. Tällöin -40°C -> 0 ja +40°C -> 1.
 
-## Handlebars-datan hyödyntäminen Brain.js-ratkaisussa
-**Node-Express**-sovelluksen lähettämää dataa on helppo hyödyntää, koska olemme rakentaneet `app.js`:n siten että se lähettää dataa vektorimuodossa. Skriptin `input` voidaan lukea suoraan sivulle lähetettävästä datasta esim. seuraavasti:
+## Vinkkejä Brain.js-ratkaisuun
+**Node-Express**-sovelluksen lähettämää dataa on helppo hyödyntää, koska olemme rakentaneet `app.js`:n siten että se lähettää dataa vektorimuodossa. Skriptin `input` voidaan lukea suoraan sivulle lähetettävästä handlebar-datasta esim. seuraavasti:
 ```html
 <script>
   // Read learning Data
@@ -150,4 +150,74 @@ Useimmat neuroverkkosovellukset käyttävät ns. normalisoituja syöttö- ja tul
   const weatherForecast = {{weatherForecastAndTime}}
 </script>
 ```
+Halutun lopputuloksen ei myöskään tarvitse olla totuusarvo, kuten useimmissa netistä löytyvissä esimerkeissä. Seuraavassa skriptissä on lopputulos on normalisoitu luku väliltä 0 - 1. Huomaa, että mallin tulokset syötetään vektorimuodossa!
 
+```html
+<script>
+// Create a Neural Network
+const network = new brain.NeuralNetwork();
+
+// Train the Network with 4 input objects
+network.train([
+  {input:[0,0], output:[0]},
+  {input:[0,1], output:[0.2]},
+  {input:[1,0], output:[0.5]},
+  {input:[1,1], output:[1]},
+]);
+
+// Test with 2 inputs. [1,0]
+let result = network.run([1,0]);
+
+// Display the probability 
+document.getElementById("data").innerHTML = result[0];
+</script>
+```
+Sovelluksessa toki voi tarvittaessa käyttää pelkästään termejä kallis ja halpa, jolloin päästään käyttämään totuusarvoja.
+
+## Vinkkejä Synaptic-ratkaisuun
+
+Jos sovelluksen halutaan suorittavan laskentaa palvelimessa ja mahdollisesti tallentavan ennustettuja hintoja, se kannattaa rakentaa Node.js:n kanssa toimivan kirjaston varaan. Kirjaston voisi myös luoda itse, mutta näyttöä ajatellen se ei ole tarpeellista. Synaptic-kirjastoa voi käyttää ennusteiden laadintaan ja tekemällä testejä erilaisilla tasomäärillä päästään riittävän hyvään lopputulokseen.
+
+```javascript
+// SYNAPTIC TEST 2
+// ==============
+
+
+// LIBRARIES AND MODULES
+// ---------------------
+const synaptic = require('synaptic')
+
+// Create objects to build a neural network
+const Trainer = synaptic.Trainer;
+const Architect = synaptic.Architect;
+
+// The training data 
+const trainData = [
+    {input: [0,0,0], output: [0]},
+    {input: [0,0,1], output: [0.14]},
+    {input: [0,1,0], output: [0.28]},
+    {input: [0,1,1], output: [0.42]},
+    {input: [1,0,0], output: [0.56]},
+    {input: [1,0,1], output: [0.71]},
+    {input: [1,1,0], output: [0.86]},
+    {input: [1,1,1], output: [1]}
+]
+
+// Create a perceptron using Architect class
+// with 3 neurons for input, 3 for hidden layers
+// and 1 for output. You can test network by varying amt of hidden layers
+const ptron = new Architect.Perceptron(3,3,1);
+
+// Create a trainer using perceptron
+const trainer = new Trainer(ptron);
+
+// Train the model
+trainer.train(trainData)
+
+// Predict result using the model, result should be near 0.71
+let prediction =  ptron.activate([1,0,1])
+console.log('predicted value', prediction)
+
+```
+Yllä olevan koodin avulla ennusteeksi saatiin `predicted value [ 0.7389717451478024 ]`
+Muuntelemalla neuronien määrää voidaan tarkastella niiden vaikutusta ennusteeseen. Esimerkin aineistolla ennuste vaihteli välillä 0.7356026327710892 - 0.7405353897015248 kun kätkettyjä tasoja oli yksi ja sen neuronimäärä vaihteli välillä 2 - 5. Myös piilotettuja tasoja voi olla enemmän kuin 1. Esim. `const ptron = new Architect.Perceptron(3,4,4,4,1);` määrittelee 3 kätkettyä tasoa, joissa kussakin on 4 neuronia.
