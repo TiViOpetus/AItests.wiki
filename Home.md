@@ -21,6 +21,8 @@ Suurten tietomassojen käsittelyssä yhdistellään lähtötietoja haluttuihin l
 ### Neuroverkko
 Neuroverkkojen idea on saatu ihmisaivojen toiminnasta, mutta ne ovat esikuvaansa huomattavasti yksikertaisempia. Neuroverkkojen käyttämisessä on syytä tuntea perustermit
 
+![Neuroverkko drawio](https://github.com/TiViOpetus/AItests/assets/24242044/5284e8ce-4a83-48e3-b0e9-1c7ee5c9e163)
+
 Neuroverkot koostuvat **neuroneista** (neuron). **Perceptroni** (perceptron) on yksinkertaisin neuroni, jolle voidaan antaa binäärisiä syöttötietoja (1 tai 0) ja niiden merkitystä kuvaavia painoarvoja (weight). Näistä lasketaan summa, ja määritellään raja-arvo, jonka ylittyessä neuronin arvoksi tulee 1. Nämä ovat neuroverkkojen perusrakenneosia. Nykyaikaiset neuroverkot koostuvat monesta tasosta. Syöttötietoja varten tarvitaan **syöttötasoja** (input layer) ja tulosta varten **tulostaso** (output layer). Syöttö- ja tulostasojen välissä on yksi tai useampia **kätkettyjä tasoja** (hidden layer), jotka tekevät varsinaisen laskennan.
 
 Tekoälyä käyttävän ohjelmoijan kannalta olennaista on syöttötason neuronien määrä. Niitä tarvitaan yhtä monta kuin syöttötiedoissa on muuttujia. Jos esim. ajattelemme sähkön hinnan jollain tapaa riippuvan seuraavista seikoista:
