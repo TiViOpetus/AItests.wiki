@@ -156,7 +156,7 @@ let prediction =  ptron.activate([1,0])
 console.log('Actual value is 1, predicted value', prediction)
 
 ```
-Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä. Tässä ratkaisussa malli ja ennusteet tuotetaan palvelimessa. Se lisää palvelimen kuormitusta, mutta mahdollistaisi mallinnetun datan tallentamisen tietokantaan.
+Mallin tarkkuuteen ja nopeuteen voi vaikuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä. Tässä ratkaisussa malli ja ennusteet tuotetaan palvelimessa. Se lisää palvelimen kuormitusta, mutta mahdollistaisi mallinnetun datan tallentamisen tietokantaan.
 
 Kirjasto asennetaan Node.js-sovellukseen komennolla `npm install synaptic --save` ja otetaan käyttöön `require('synaptic')`-komennolla
 
