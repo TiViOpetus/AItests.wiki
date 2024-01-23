@@ -35,8 +35,8 @@ Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (out
     <script src="//unpkg.com/brain.js"></script>
 </head>
 <body>
-    <h1>Deep Learning with brain.js</h1>
-<div id="demo"></div>
+    <h1>Brain.js-neurovekko</h1>
+<div id="data"></div>
 
 <script>
 // Create a Neural Network
@@ -50,11 +50,11 @@ network.train([
   {input:[1,1], output:{zero:1}},
 ]);
 
-// What is the expected output of [1,0]?
+// Test with true and false ie. [1,0]
 let result = network.run([1,0]);
 
-// Display the probability for "zero" and "one"
-document.getElementById("demo").innerHTML =
+// Display the probability for false (zero) and true (one)
+document.getElementById("data").innerHTML =
 "one: " + result["one"] + "<br>" + "zero: " + result["zero"];
 </script>
 </body>
@@ -121,7 +121,7 @@ console.log('Actual value is 1, predicted value', prediction)
 Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Lisätietoja https://github.com/cazala/synaptic/wiki/Architect
 
 ### TensorFlow
-Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematikkasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
+Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman muitakin tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematikkasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
 
 Omassa projektissamme yksinkertaiset neuroverkkokirjastot Synaptic.js ja Brain.js ovat todennäköisesti helpoin ratkaisu.
 
