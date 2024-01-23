@@ -62,7 +62,10 @@ document.getElementById("data").innerHTML =
 </body>
 </html>
 ```
-Kirjasto mahdollistaa erilaisten algoritmien valinnan neuroverkon muodostamiseksi. Kirjaston hyvänä puolena voi pitää sitä, että verkon sisäistä rakennetta, kuten verkon eri tasojen (input, hidden ja output) ei tarvitse määritellä. Lisätietoja https://github.com/BrainJS/brain.js#brainjs
+Kirjasto mahdollistaa erilaisten algoritmien valinnan neuroverkon muodostamiseksi. Kirjaston hyvänä puolena voi pitää sitä, että verkon sisäistä rakennetta, kuten verkon eri tasojen (input, hidden ja output) ei tarvitse määritellä. Mallin rakentaminen ja ennusteen laskeminen tapahtuu tässä ratkaisussa selaimessa, jolloin palvelimen kuormitus pienenee.
+
+Kirjasto ladataan CDN-linkin avulla sivun otsaketietoihin `<script src="//unpkg.com/brain.js"></script>`.
+Lisätietoja https://github.com/BrainJS/brain.js#brainjs
 
 ### Synaptic.js Node.js-koodissa
 
@@ -120,9 +123,11 @@ let prediction =  ptron.activate([1,0])
 console.log('Actual value is 1, predicted value', prediction)
 
 ```
-Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Lisätietoja https://github.com/cazala/synaptic/wiki/Architect
+Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä. Tässä ratkaisussa malli ja ennusteet tuotetaan palvelimessa. Se lisää palvelimen kuormitusta, mutta mahdollistaisi mallinnetun datan tallentamisen tietokantaan.
 
-Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä. 
+Kirjasto asennetaan Node.js-sovellukseen komennolla `npm install synaptic --save` ja otetaan käyttöön `require('synaptic')`-komennolla
+
+Lisätietoja https://github.com/cazala/synaptic/wiki/Architect
 
 ### TensorFlow
 Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman muitakin tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematiikasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
@@ -132,4 +137,13 @@ Omassa projektissamme yksinkertaiset neuroverkkokirjastot Synaptic.js ja Brain.j
 
 ## Normalisointi
 Useimmat neuroverkkosovellukset käyttävät ns. normalisoituja syöttö- ja tulostietoja. Normalisoinnissa arvot skaalataan välille 0 - 1. Esim. jos haluaisimme käyttää syöttötietona lämpötilaa, normalisointi voitaisiin tehdä esim. seuraavasti, kun pienin lämpötila on -40°C ja suurin +40°C:  (lämpötila + 40)/80. Tällöin -40°C -> 0 ja +40°C -> 1.
+
+## Handlebars-datan hyödyntäminen Brain.js-ratkaisussa
+**Node-Express**-sovelluksen lähettämää dataa on helppo hyödyntää, koska olemme rakentaneet `app.js`:n siten että se lähettää dataa vektorimuodossa. Skriptin `input` voidaan lukea suoraan sivulle lähetettävästä datasta esim. seuraavasti:
+```html
+<script>
+  // Read learning Data
+  const weatherData = {{weatherAndTimeData}}
+  const priceData = {{actualPriceData}}
+```
 
