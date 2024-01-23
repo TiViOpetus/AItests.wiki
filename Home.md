@@ -47,7 +47,7 @@ Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opetta
 0 | 1 | 1
 1 | 1 | 0
 
-Boolen logiikan mukaiset termit ovat 0 epätosi (false) ja 1 tosi (true). Totuusarvojen sijaan perinteisesti on käytetty binäärilukuja 1 ja 0.
+Boolen logiikan mukaiset termit ovat 0 epätosi (false) ja 1 tosi (true). Totuusarvojen sijaan on perinteisesti käytetty binäärilukuja 1 ja 0.
 
 Seuraavassa kuvassa funktiota on testattu **Orange**-sovelluksen työkaluilla.
 
