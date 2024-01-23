@@ -13,11 +13,26 @@ Tekoäly (Artificial Intelligence, AI) tarkoittaa kaikkea tietokoneella tapahtuv
 ## Perinteinen mallinnus
 Aikaisemmin pyrittiin rakentamaan malli tai algoritmi kuvaamaan sitä, miten tunnetuista lähtötiedoista saadaan mahdollisimman hyvin todellisuutta kuvaavat lopputulokset. Esimerkiksi maan vetovoiman aiheuttama voima kappaleeseen saadaan laskettua sen massasta kaavalla `F = ma`, jossa m on kappaleen massa (kg), ja a maan vetovoiman aiheuttama kiihtyvyys, josta käytetään myös nimitystä normaaliputoamiskiihtyvyys (g = 9,8 m/s²). Mallin avulla, kun massa tiedetään, pystytään laskemaan kappaleen aiheuttama voima. Esim. 10 kg paino aiheuttaa 98 N voiman. 1 N (Newton) = 9,8 kgm/s². Tuloksen saamiseksi pitää siis olla sekä lähtötiedot että laskentaan sopiva algoritmi `F = ma`.
 
-Tietokoneiden aikakauden alkuvaiheilla käytettiin paljon ns. käyrän sovitusta, jossa rakennettiin monimutkaisia polynomifunktioita mallintamaan todellisuutta. Se sopii tilanteisiin, jossa muuttujia on suhteellisen vähän. Nykyisessä big datassa, jossa on esim. ostoskäyttäytymistä kuvaavia muuttujia voi olla tuhansia, jolloin tarkkaa matemaattista mallia ei ole enää järkevää hakea, eikä aina ole tarvetta edes ymmärtää ilmiöitä kokonaisuudessaan, erilaiset neuroverkot ja algoritmit ovat toimiva ratkaisu.
+Tietokoneiden aikakauden alkuvaiheilla käytettiin paljon ns. käyrän sovitusta, jossa rakennettiin monimutkaisia polynomifunktioita mallintamaan todellisuutta. Se sopii tilanteisiin, jossa muuttujia on suhteellisen vähän. Nykyisessä big datassa, jossa on esim. ostoskäyttäytymistä kuvaavia muuttujia voi olla tuhansia, jolloin tarkkaa matemaattista mallia ei ole enää järkevää hakea. Usein ei ole tarvetta edes ymmärtää ilmiöitä kokonaisuudessaan: lopputulos kiinnostaa, eikä vastausta kysymykseen miksi edes haeta. Tällaisessa ongelmanratkaisussa erilaiset neuroverkot ja ja niihin liittyvät algoritmit ovat toimiva ratkaisu.
 
 ## Tekoälymallinnus
 Suurten tietomassojen käsittelyssä yhdistellään lähtötietoja haluttuihin lopputietoihin ja tavoitteena on saadaan niistä aikaiseksi malli, johon voidaan syöttää uusia lähtötietoja ja saada luotettava(hko) ennuste meitä kiinnostavista lopputiedoista. Perinteisessä mallinnuksessa saatiin yleensä tarkka matemaattinen vastaus, tekoälymallinnuksessa yleensä todennäköisyys lopputulokselle. 
 
+### Neuroverkko
+Neuroverkkojen idea on saatu ihmisaivojen toiminnasta, mutta ne ovat esikuvaansa huomattavasti yksikertaisempia. Neuroverkkojen käyttämisessä on syytä tuntea perustermit
+
+Neuroverkot koostuvat **neuroneista** (neuron). **Perceptroni** (perceptron) on yksinkertaisin neuroni, jolle voidaan antaa binäärisiä syöttötietoja (1 tai 0) ja niiden merkitystä kuvaavia painoarvoja (weight). Näistä lasketaan summa, ja määritellään raja-arvo, jonka ylittyessä neuronin arvoksi tulee 1. Nämä ovat neuroverkkojen perusrakenneosia. Nykyaikaiset neuroverkot koostuvat monesta tasosta. Syöttötietoja varten tarvitaan **syöttötasoja** (input layer) ja tulosta varten **tulostaso** (output layer). Syöttö- ja tulostasojen välissä on yksi tai useampia **kätkettyjä tasoja** (hidden layer), jotka tekevät varsinaisen laskennan.
+
+Tekoälyä käyttävän ohjelmoijan kannalta olennaista on syöttötason neuronien määrä. Niitä tarvitaan yhtä monta kuin syöttötiedoissa on muuttujia. Jos esim. ajattelemme sähkön hinnan jollain tapaa riippuvan seuraavista seikoista:
+
+1. Viikonpäivä
+2. Kellonaika
+3. Lämpötila
+4. Tuulen nopeus
+
+Tarvitsemme syöttötasolle 4 neuronia. Tulostasolla on vähintään yksi neuroni, joka ilmoittaa joko hinnan tai luokittelee tilanteen kalliiksi. Lopputulokseen pääsemiseksi käytetään vähintään yhtä kätkettyä tasoa. Kätkettyjen tasojen neuronimäärä voi vaihdella.
+
+Monet valmiit kirjastot edellyttävät syöttö- ja tulostietojen normalisointia välille 0 - 1. Esim. sähkön hinnasta haetaan aineiston tai otoksen suurin ja pienin arvo ja ne skaalataan siten, että väliksi tulee 0 - 1. Esim. jos syksyn kallein sähkön hinta oli 2,00€ ja halvin - 0,50€, luodaan ns. normalisoidut arvot seuraavasti `normalisoituHinta = (hinta + 0.50)/2.50`
 
 
 ## Esimerkkikoodit
