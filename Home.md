@@ -57,7 +57,7 @@ Sovelluksen avulla voi testata helposti erilaisia AI-kirjastojen asetuksia ja si
 
 ### Brain.js html-sivulla
 
-Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (output) on määritelty sanallisesti (one tai zero) ja sanalliselle arvolle on määritelty todennäköisyys. 1 tarkoittaa 100% todennäköisyyttä ja 0 0%:a. Mallin opetusaineisto on annettu vektorina (listana), jonka alkioina ovat lähtöarvoisa (input) tuloksesta (output) muodostettu avain-arvo-pari. Malli ennustaa lopputuloksen todennäköisyyden.
+Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (output) on määritelty sanallisesti (one tai zero) ja sanalliselle arvolle on määritelty todennäköisyys. 1 tarkoittaa 100% todennäköisyyttä ja 0 0%:a. Mallin opetusaineisto on annettu vektorina (listana), jonka alkioina ovat lähtöarvoista (input) ja tuloksesta (output) muodostettu avain-arvo-pari. Malli ennustaa lopputuloksen todennäköisyyden.
 
 ```html
 <!DOCTYPE html>
