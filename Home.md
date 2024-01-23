@@ -145,5 +145,9 @@ Useimmat neuroverkkosovellukset käyttävät ns. normalisoituja syöttö- ja tul
   // Read learning Data
   const weatherData = {{weatherAndTimeData}}
   const priceData = {{actualPriceData}}
+
+  // read data for predictions
+  const weatherForecast = {{weatherForecastAndTime}}
+</script>
 ```
 
