@@ -69,7 +69,7 @@ Kirjasto mahdollistaa erilaisten algoritmien valinnan neuroverkon muodostamiseks
 Kirjasto ennustaa lähtötietojoen perusteella normalisoidun lopputuloksen. Käyttämällä sopivaa pyöristystä saadaan vastaukseksi joko 0 tai 1. 
 
 ```javascript
-/ SYNAPTIC TEST
+// SYNAPTIC TEST
 // ==============
 
 
@@ -121,7 +121,8 @@ console.log('Actual value is 1, predicted value', prediction)
 
 ```
 Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Lisätietoja https://github.com/cazala/synaptic/wiki/Architect
-Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä.
+
+Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä. 
 
 ### TensorFlow
 Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman muitakin tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematiikasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
