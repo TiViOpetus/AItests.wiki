@@ -47,11 +47,13 @@ Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opetta
 0 | 1 | 1
 1 | 1 | 0
 
-Boolen logiikan mukaiset termit ovat 0 on epätosi (false) ja 1 tosi (true). Totuusarvojen sijaan perinteisesti on käytetty binäärilukuja 1 ja 0.
+Boolen logiikan mukaiset termit ovat 0 epätosi (false) ja 1 tosi (true). Totuusarvojen sijaan perinteisesti on käytetty binäärilukuja 1 ja 0.
 
 Seuraavassa kuvassa funktiota on testattu **Orange**-sovelluksen työkaluilla.
 
 ![image](https://github.com/TiViOpetus/AItests/assets/24242044/3f0fe3dd-c0ae-469f-bc65-2f9cd4aef26f)
+
+Sovelluksen avulla voi testata helposti erilaisia AI-kirjastojen asetuksia ja sisäisiä algoritmeja parhaan ennustustarkkuuden hakemiseksi. Sähkön hintaan liittyy epävarmuustekijöitä, joita ei ole tarkoitus huomioida, joten ylimalkainen tarkkuus ja luotettavuus riittää. Malleja ei kannata yliopettaa eikä pyrkiä liiallisiin tarkkuuksiin.
 
 ### Brain.js html-sivulla
 
