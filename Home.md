@@ -19,7 +19,7 @@ Tietokoneiden aikakauden alkuvaiheilla käytettiin paljon ns. käyrän sovitusta
 Suurten tietomassojen käsittelyssä yhdistellään lähtötietoja haluttuihin lopputietoihin ja tavoitteena on saadaan niistä aikaiseksi malli, johon voidaan syöttää uusia lähtötietoja ja saada luotettava(hko) ennuste meitä kiinnostavista lopputiedoista. Perinteisessä mallinnuksessa saatiin yleensä tarkka matemaattinen vastaus, tekoälymallinnuksessa yleensä todennäköisyys lopputulokselle. 
 
 ### Neuroverkko
-Neuroverkkojen idea on saatu ihmisaivojen toiminnasta, mutta ne ovat esikuvaansa huomattavasti yksikertaisempia. Neuroverkkojen käyttämisessä on syytä tuntea perustermit
+Neuroverkkojen idea on saatu ihmisaivojen toiminnasta 1950-luvulla.  Kaikesta hypestä huolimatta neuroverkot  ovat esikuvaansa huomattavasti yksikertaisempia. Niiden tärkein ominaisuus on mahdollistaa uuden tiedon ja yhteyksien löytäminen valtavista tietomassoista, kuten ostokäyttäytymiseen liittyvistä tietokannoista. Neuroverkkoja käytettäessä on syytä tuntea perustermit, jolloin koodin kirjoittaminen ei muodostu ylivoimaisen vaikeaksi. 
 
 ![Neuroverkko drawio](https://github.com/TiViOpetus/AItests/assets/24242044/5284e8ce-4a83-48e3-b0e9-1c7ee5c9e163)
 
