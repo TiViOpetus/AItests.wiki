@@ -36,6 +36,7 @@ Tarvitsemme syöttötasolle 4 neuronia. Tulostasolla on vähintään yksi neuron
 
 Monet valmiit kirjastot edellyttävät syöttö- ja tulostietojen normalisointia välille 0 - 1. Esim. sähkön hinnasta haetaan aineiston tai otoksen suurin ja pienin arvo ja ne skaalataan siten, että väliksi tulee 0 - 1. Esim. jos syksyn kallein sähkön hinta oli 2,00€ ja halvin - 0,50€, luodaan ns. normalisoidut arvot seuraavasti `normalisoituHinta = (hinta + 0.50)/2.50`
 
+> :bulb: Syksyn 2023 hinnoissa oli kaksi erittäin poikkeuksellista päivää: viidenkymmenen sentin negatiivisia hintoja (sähkön myyjän virhe) ja yli kahden euron hintoja (useampi vikaantunut voimala pakkaspäivänä). Nämä pitäisi oikeasti määritellä virheellisiksi aineistoiksi ja poistaa mallin opettamiseen käytettävästä aineistosta. Orange-sovelluksesta löytyy työkaluja tällaisten arvojen (outliers) hakemiseen. 
 
 ## Esimerkkikoodit
 Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opettamiseen. Funktiota  käytetään useimmissa tekoälyesimerkeissä. Tämän loogisen funktion totuusarvotaulukko on seuraava:
