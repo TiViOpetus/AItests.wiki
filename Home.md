@@ -17,13 +17,15 @@ Seuraavissa esimerkeissä käytetään XOR-funktiota mallin (neuroverkon) opetta
 0 | 1 | 1
 1 | 1 | 0
 
+Boolen logiikan mukaiset termit ovat 0 on epätosi (false) ja 1 tosi (true). Totuusarvojen sijaan perinteisesti on käytetty binäärilukuja 1 ja 0.
+
 Seuraavassa kuvassa funktiota on testattu **Orange**-sovelluksen työkaluilla.
 
 ![image](https://github.com/TiViOpetus/AItests/assets/24242044/3f0fe3dd-c0ae-469f-bc65-2f9cd4aef26f)
 
 ### Brain.js html-sivulla
 
-Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (output) on määritelty sanallisesti (one tai zero) ja sanalliselle arvolle on määritelty todennäköisyys. 1 tarkoittaa 100% todennäköisyysttä ja 0 0%:a. Mallin opetusaineisto on annettu vektorina (listana), jonka alkoina ovat lähtöarvoisa (input) tuloksesta (output) muodostettu avain-arvo-pari. Malli ennustaa lopputuloksen todennäköisyyden.
+Seuraavassa esimerkissä XOR-funktio on mallinnettu siten, että lopputulos (output) on määritelty sanallisesti (one tai zero) ja sanalliselle arvolle on määritelty todennäköisyys. 1 tarkoittaa 100% todennäköisyyttä ja 0 0%:a. Mallin opetusaineisto on annettu vektorina (listana), jonka alkioina ovat lähtöarvoisa (input) tuloksesta (output) muodostettu avain-arvo-pari. Malli ennustaa lopputuloksen todennäköisyyden.
 
 ```html
 <!DOCTYPE html>
@@ -60,7 +62,7 @@ document.getElementById("data").innerHTML =
 </body>
 </html>
 ```
-Kirjasto mahdollistaa erilaisten algoritmien valinnan neuroverkon muodostamiseksi. Lisätietoja https://github.com/BrainJS/brain.js#brainjs
+Kirjasto mahdollistaa erilaisten algoritmien valinnan neuroverkon muodostamiseksi. Kirjaston hyvänä puolena voi pitää sitä, että verkon sisäistä rakennetta, kuten verkon eri tasojen (input, hidden ja output) ei tarvitse määritellä. Lisätietoja https://github.com/BrainJS/brain.js#brainjs
 
 ### Synaptic.js Node.js-koodissa
 
@@ -75,7 +77,7 @@ Kirjasto ennustaa lähtötietojoen perusteella normalisoidun lopputuloksen. Käy
 // ---------------------
 const synaptic = require('synaptic')
 
-// Create objects to buil a neural network
+// Create objects to build a neural network
 const Trainer = synaptic.Trainer;
 const Architect = synaptic.Architect;
 
@@ -119,9 +121,10 @@ console.log('Actual value is 1, predicted value', prediction)
 
 ```
 Mallin tarkkuuteen ja nopeuteen voi muuttaa muuntelemalla kätkettyjen tasojen (hidden layers) määrää. Tasojen lisääminen ei välttämättä paranna mallin luotettavuutta ja nopeus heikkenee tasojen määrän kasvaessa. Lisätietoja https://github.com/cazala/synaptic/wiki/Architect
+Kirjastoa käytettäessä on itse määriteltävä myös tarvittavien syöttötasojen (input layer) määrä.
 
 ### TensorFlow
-Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman muitakin tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematikkasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
+Kirjastoista monipuolisin on ehdottomasti TensorFlow ja se sisältää neuroverkkojen lisäksi kattavan kokoelman muitakin tekoälytyökaluja. Kirjaston käyttäminen edellyttää kuitenkin suhteellisen hyviä perustietoja tekoälystä ja siihen liittyvästä matematiikasta. Lisätietoja https://www.tensorflow.org/js/tutorials/setup
 
 Omassa projektissamme yksinkertaiset neuroverkkokirjastot Synaptic.js ja Brain.js ovat todennäköisesti helpoin ratkaisu.
 
