@@ -26,6 +26,9 @@ Neuroverkkojen idea on saatu ihmisaivojen toiminnasta 1950-luvulla.  Kaikesta hy
 
 Neuroverkot koostuvat **neuroneista** (neuron). **Perceptroni** (perceptron) on yksinkertaisin neuroni, jolle voidaan antaa binäärisiä syöttötietoja (1 tai 0) ja kunkin syöttötiedon merkitystä kuvaavia painoarvoja (weight). Näistä lasketaan summa sekä määritellään raja-arvo, jonka ylittyessä neuronin arvoksi annetaan 1. Perceptronit ovat neuroverkkojen perusrakenneosia. Nykyaikaiset neuroverkot koostuvat monesta kerroksesta (layer), joita kutsutaan myös tasoiksi. Syöttötietoja varten tarvitaan **syöttötasoja** (input layer) ja tulosta varten **tulostaso** (output layer). Syöttö- ja tulostasojen välissä on yksi tai useampia **kätkettyjä tasoja** (hidden layer), jotka tekevät varsinaisen laskennan. Neuroni lähettää tuloksensa aina kaikille seuraavan tason neuroneille. Kuvassa keltaiset neuronit lähettävät tuloksen ensimmäisen kätketyn tason neuroneille (ensimmäinen sininen sarake). Nämä puolestaan lähettävät tiedot seuraavan kätketyn tason neuroneille. Viimeisen kätketyn tason neuronit lähettävät tuloksen tulostason neuronille, joka laskee lopullisen tuloksen.
 
+
+![Perceptroni drawio](https://github.com/TiViOpetus/AItests/assets/24242044/6e90537a-9bec-41af-bd21-9fbfc05ca46d)
+
 Tekoälyä käyttävän ohjelmoijan kannalta olennaista on syöttötason neuronien määrä. Niitä tarvitaan yhtä monta kuin syöttötiedoissa on muuttujia. Jos esim. ajattelemme sähkön hinnan jollain tapaa riippuvan seuraavista seikoista:
 
 1. Viikonpäivä
