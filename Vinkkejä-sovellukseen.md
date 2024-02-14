@@ -30,12 +30,12 @@ Tästä taulukosta saadaan sitten tiedot mallin opettamiseen jolloin Synaptic-ko
 ```javascript
 const trainData = [
     {
-        input: [1, 0 ,0.45, 0.1],
+        input: [1, 0, 0.45, 0.1],
         output: [0.23]
     },
 ...
     {
-        input: [1, 0.04, 0,42, 0,1],
+        input: [1, 0.04, 0.42, 0.1],
         output: [0.22]
     }]
 ```
@@ -46,5 +46,5 @@ Synaptic-koodissa se näyttäisi esim. seuraavalta:
 
 ```javascript
 // Predict result using the model wed 12.00 temp 0, wind 0
-let prediction =  ptron.activate([0.5, 0.5, 0,5, 0])
+let prediction =  ptron.activate([0.5, 0.5, 0.5, 0])
 ```
