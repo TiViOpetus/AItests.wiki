@@ -25,4 +25,19 @@ Niitä varten kannattaa luoda näkymä säähavaintodatasta ja  sähkön hintahi
 
 Tämän näkymän tietojen perusteella opetetaan malli.  Input aika sekä säätiedot, output sähkön hinta.
 
+Tästä taulukosta saadaan sitten tiedot mallin opettamiseen jolloin koodi voisi näyttää seuraavalta
+
+```javascript
+const trainData = [
+    {
+        input: [1, 0 ,0.45, 0.1],
+        output: [0.23]
+    },
+...
+    {
+        input: [1, 0.04, 0,42, 0,1],
+        output: [0.22]
+    }]
+```
+
 Tämän jälkeen, kun mallille syötetään ennustenäkymän säätietorivi, saadaan ennustettua sähkön hinta. 
