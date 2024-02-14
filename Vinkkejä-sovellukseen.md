@@ -23,6 +23,6 @@ Niitä varten kannattaa luoda näkymä säähavaintodatasta ja  sähkön hintahi
 |---|---|---|---|---|
 1 | 0 | 0.45 | 0.1 | 0.23 |
 
-Tämän näkymän tietojen perusteella opetetaan malli input-perceptroneinan aika ja säätiedot, output sähkön hinta.
+Tämän näkymän tietojen perusteella opetetaan malli.  Input aika sekä säätiedot, output sähkön hinta.
 
-Tämän jälkeen kun mallille syötetään ennustenäkymän säätietorivi, saadaan ennustettua sähkön hinta
+Tämän jälkeen, kun mallille syötetään ennustenäkymän säätietorivi, saadaan ennustettua sähkön hinta. 
