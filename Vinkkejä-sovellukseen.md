@@ -25,7 +25,7 @@ Niitä varten kannattaa luoda näkymä säähavaintodatasta ja  sähkön hintahi
 
 Tämän näkymän tietojen perusteella opetetaan malli.  Input aika sekä säätiedot, output sähkön hinta.
 
-Tästä taulukosta saadaan sitten tiedot mallin opettamiseen jolloin koodi voisi näyttää seuraavalta
+Tästä taulukosta saadaan sitten tiedot mallin opettamiseen jolloin Synaptic-koodi voisi näyttää seuraavalta
 
 ```javascript
 const trainData = [
@@ -41,3 +41,10 @@ const trainData = [
 ```
 
 Tämän jälkeen, kun mallille syötetään ennustenäkymän säätietorivi, saadaan ennustettua sähkön hinta. 
+
+Synaptic-koodissa se näyttäisi esim. seuraavalta:
+
+```javascript
+// Predict result using the model wed 12.00 temp 0, wind 0
+let prediction =  ptron.activate([0.5, 0.5, 0,5, 0])
+```
