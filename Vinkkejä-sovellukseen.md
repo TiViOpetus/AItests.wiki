@@ -17,7 +17,7 @@ Kellonaika 00 - 23 -> kellonaika/23
 lämpötila -40 - +40 (lämpötila + 40) / 80
 tuulen nopeus 0 - 40 tuulen nopeus / 40
 
-Niitä varten kannattaa luoda näkymä säähavaintodatatast ja  sähkön hintahistoriasta tyyliin:
+Niitä varten kannattaa luoda näkymä säähavaintodatasta ja  sähkön hintahistoriasta tyyliin:
 
 | week_day | time | temperature | wind_speed| price |
 |---|---|---|---|---|
